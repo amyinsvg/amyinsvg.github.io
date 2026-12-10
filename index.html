@@ -8,17 +8,23 @@
 <meta name="description" content="Brand identity and website design for small businesses and independent creators.">
 <link rel="canonical" href="https://amyinsvg.com/">
 
-<!-- OG / Twitter per spec §9. There is deliberately NO og:image: no image
-     exists yet, and §9 says omit the tag rather than point it at the Cargo
-     screenshot, which breaks the moment the subscription ends. -->
+<!-- OG / Twitter per spec §9. The share image is a self-hosted 1200x630 PNG
+     (PNG, not WebP, so every link-preview crawler can read it). Absolute URL,
+     because crawlers do not resolve relative paths. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amy Wong">
 <meta property="og:title" content="Amy Wong — Brand &amp; Digital Designer">
 <meta property="og:description" content="Brand identity and website design for small businesses and independent creators.">
 <meta property="og:url" content="https://amyinsvg.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://amyinsvg.com/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Amy Wong, Brand and Digital Designer. A pencil sketch on a napkin becomes a live site on a phone.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Amy Wong — Brand &amp; Digital Designer">
 <meta name="twitter:description" content="Brand identity and website design for small businesses and independent creators.">
+<meta name="twitter:image" content="https://amyinsvg.com/assets/img/share.png">
+<meta name="twitter:image:alt" content="Amy Wong, Brand and Digital Designer. A pencil sketch on a napkin becomes a live site on a phone.">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 

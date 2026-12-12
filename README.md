@@ -137,7 +137,10 @@ each page's two settings panels before the subscription lapses would settle it.
 `assets/css/tokens.css` holds every color, family, size and spacing value.
 Nothing is hardcoded anywhere else — the one unavoidable exception is
 `assets/img/favicon.svg`, because an SVG file cannot read CSS custom
-properties. Its two hex values are commented with the tokens they mirror.
+properties. Its three hex values are commented with the tokens they mirror.
+In that comment, write token names without the leading `--`: XML forbids a
+double hyphen inside a comment, and one makes the file unreadable, so
+browsers show no favicon at all.
 
 ## Contact form
 

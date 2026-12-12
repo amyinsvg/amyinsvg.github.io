@@ -128,12 +128,23 @@
      45.9% cream are two different edges, and the gap between them is what
      produces the yellow down each side. Hence two values, not one.          */
 
-  --page-width:   50%;     /* of viewport, centered */
-  --block-inset:  4.1%;    /* of page width, each side -> cream at 45.9%vw */
-  --block-pad:    4.1%;    /* of page width — Cargo "Padding 3", which is the
-                              same unit value as Inset 3, so the same
-                              computed figure. Inferred from that equality,
-                              not separately measured. */
+  /* 2026-12-12 FLUID SHELL. These three used to switch at 768px: the page
+     went from 100% wide to 50% in one pixel, so at 769px the cream column
+     halved (753px -> 353px) and tablets and small laptops got a skinny
+     strip. Now each one moves continuously and still lands on the measured
+     Cargo values at both ends:
+       page    100% up to 768px, then glides to 720px at 1440px, then 50%
+               (exactly Cargo "Width 50" at 1440 and above)
+       inset   2.05vw everywhere. That IS 2% of the full-width mobile page
+               and 4.1% of the 50% desktop page, so one value covers both.
+       pad     at least 1rem, so content never hugs the cream edge on a phone
+               (it was 11px at 375px, which read as a mistake next to the
+               header text). Rises to 4.1% of the page (29.5px) at 1440px.
+     The percentages in --page-width are of the body, so 7.1429% means 7.1429%
+     of the viewport width.                                                 */
+  --page-width:   max(50%, min(100%, calc(822.86px - 7.1429%)));
+  --block-inset:  2.05vw;
+  --block-pad:    max(1rem, min(2.9vw, calc(14.07px + 1.071vw)), 2.05vw);
 
   /* Uniform yellow gap between blocks. Expressed against the PAGE width:
      8.54% of the page == 9.3% of the cream block's own width, which is the
@@ -158,7 +169,9 @@
      --block-gap is a percentage of the page's INLINE size; a percentage
      inside a height calculation would resolve against the block axis and be
      wrong. 8.54% of a 50%-wide page == 4.27% of the viewport.              */
-  --block-gap-abs: 4.27vw;
+  --block-gap-abs: max(4.27vw, min(8.54vw, calc(70.27px - 0.61vw)));
+  /* = 8.54% of --page-width in every range, so it matches --block-gap
+     exactly instead of jumping from 8.54vw to 4.27vw at 768px.            */
 
   /* Header height, derived rather than guessed. The header is one line of the
      tallest style it contains (Nav Link, 1.3rem x 1.3 line-height) plus its
@@ -168,6 +181,11 @@
      mark (1.2375rem), not the nav (1.175rem) — they are no longer equal, and
      the brand mark is the larger of the two. */
   --header-h: calc(var(--stack-sm) * 2 + 1.2375rem * 1.3);
+  /* Gap between the brand row and the nav row when the header stacks. Kept
+     well under the header -> hero gap, so the two rows read as one unit and
+     the nav stops looking like it belongs to the hero. It used to be
+     --stack-sm, the same distance as the nav to the hero.                  */
+  --header-row-gap: 0.5rem;
 
   /* Project block rhythm. Every gap reduced by 2.5x from the previous set,
      which rendered 48 / 55 / 27 / 60 and read uniformly too airy.
@@ -227,50 +245,30 @@
    readability floor, so this is the "reduce by 30%" reading: 4.1% * 0.7.
    Tuned visually, as the correction directs for the mobile mechanics.
    --------------------------------------------------------------------------- */
-@media (max-width: 768px) {
-  :root {
-    --page-width:  100%;   /* Maximize Page Width */
-    --block-inset: 2%;
-    --block-pad:   2.9%;
-
-    /* Page is full width here, so the gap is 8.54% of the viewport. */
-    --block-gap-abs: 8.54vw;
-
-    /* The header is forced to two rows on mobile (see .site-header), which
-       makes its height deterministic across the whole breakpoint instead of
-       depending on where the nav happens to wrap: padding + brand mark line
-       + row gap + nav line. Verified against the rendered 119px at 375px.  */
-  }
-}
+/* (2026-12-12) The mobile :root override that lived here is gone. Its
+   values are now built into the fluid tokens above, which give the same
+   result on phones without the jump at 769px.                              */
 
 /* ---------------------------------------------------------------------------
-   Header stacking breakpoint — WIDER than the mobile breakpoint above, and
-   for a different reason.
+   Header stacking breakpoint — 768px (48rem).
 
-   Raising the brand mark from 0.8rem to 1.3rem made it too wide to share a
-   row with the nav and the ↓ in a column that is only 45.9% of the viewport.
-   Measured: one row fits at 1250px and wraps at 1200px. Left to wrap on its
-   own, the header silently grew from 67px to 114px, --header-h no longer
-   matched reality, and the hero was pushed down far enough to put the
-   bottom-aligned name below the fold — measured at 1000, 900, 800 and 780.
+   The header must not wrap on its own: if it does, it grows taller than
+   --header-h, and the bottom-aligned hero name is pushed below the fold.
+   So the layout is chosen explicitly: one row from 768px up, a fixed TWO-ROW
+   layout (brand mark, then nav and cue) below it, and --header-h has a
+   formula for each.
 
-   So below 1300px (threshold plus headroom, because the fallback fonts are
-   wider than the webfonts when the CDN is blocked) the header uses the same
-   deterministic TWO-ROW layout as mobile: brand mark on its own row, nav and
-   cue on the next. --header-h is the two-row formula here, in rem, so it
-   stays correct in both the 100% and the 115% root-size regimes.
-
-   This is why the value is defined here and not in the mobile block: the
-   stacking range is bigger than the Maximize-Page-Width range.
+   History: this used to be 1300px, because the column was only 45.9% of the
+   viewport above 768px and the one-row header needs ~600px. With the fluid
+   page width the column is never narrower than ~690px above 768px, so one
+   row fits from there. Re-measure if the brand mark or nav get bigger.
    --------------------------------------------------------------------------- */
-@media (max-width: 1300px) {
+@media (max-width: 47.99rem) {
   :root {
-    /* brand row + nav row. Two explicit terms, not a doubled constant, so it
-       stays legible as what it is. */
-    /* brand row (1.2375rem) + nav row (1.1125rem). The two terms differ —
-       do not collapse them back. The one-row formula above keys off the
-       BRAND MARK because it is the taller of the two, so it is unaffected by
-       nav-size changes; this one is not. */
-    --header-h: calc(var(--stack-sm) * 3 + 1.2375rem * 1.3 + 1.1125rem * 1.3);
+    /* Two rows: padding top and bottom, brand row, the row gap, nav row.
+       2026-12-12: the stacking point moved from 1300px to 768px. The column
+       no longer shrinks to 45.9% of the viewport there, so above 768px it is
+       at least ~690px wide and the one-row header fits with room to spare. */
+    --header-h: calc(var(--stack-sm) * 2 + var(--header-row-gap) + 1.2375rem * 1.3 + 1.1125rem * 1.3);
   }
 }

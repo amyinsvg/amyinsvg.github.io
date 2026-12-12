@@ -231,7 +231,13 @@ button, input, textarea, select { font: inherit; color: inherit; }
    use of the accent, so the color is established at the first screen. */
 .t-hero {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 13vw, var(--t-hero));
+  /* 2026-12-12: sized to the hero block (cqi), not the viewport (vw). The
+     block's width now changes with the fluid page, so a vw size made the
+     name fill ~40% of the block on a phone and ~70% on a laptop. 21.9cqi is
+     the 1440px proportion (132px in a 602px-wide content box), so the name
+     takes the same share of its block at every width. The 8.25rem cap still
+     holds on very large screens; 3rem is a floor that phones never reach. */
+  font-size: clamp(3rem, 21.9cqi, var(--t-hero));
   line-height: 0.9;
   letter-spacing: -0.04em;
   font-weight: 700;
@@ -677,6 +683,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: flex;
   flex-direction: column;
   justify-content: flex-end;    /* bottom, NOT center */
+  container-type: inline-size;  /* lets .t-hero size itself to this block */
   align-items: flex-start;      /* Cargo "Text Align: left" */
 }
 
@@ -880,7 +887,9 @@ a:hover { text-decoration-thickness: 2px; }
 .site-footer {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--stack-sm);
+  /* Tight row gap: on narrow phones the two items wrap, and a full
+     --stack-sm between them made the copyright look detached. */
+  gap: var(--stack-pair) var(--stack-sm);
   justify-content: space-between;
   align-items: baseline;
 }
@@ -1120,25 +1129,32 @@ a:hover { text-decoration-thickness: 2px; }
    Deliberately narrower than Cargo's figure, and tuned by eye as directed.
    --------------------------------------------------------------------------- */
 
-@media (max-width: 768px) {
-  html { font-size: 115%; }
-
-}
+/* 2026-12-12: the 1.15x is no longer switched off in one pixel at 769px,
+   which shrank every piece of text by 13% at once. It stays 115% up to
+   768px, eases down to 100% by 1024px, and is 100% above that. Written in %
+   so a reader's own browser font-size setting still scales everything. */
+html { font-size: clamp(100%, calc(115% - (100vw - 768px) * 0.009375), 115%); }
 
 /* ---------------------------------------------------------------------------
    11c. HEADER STACKING
    ---------------------------------------------------------------------------
-   Deliberately a WIDER breakpoint than the mobile one above. The brand mark
-   at 1.3rem cannot share a row with the nav and the cue in a 45.9% column:
-   one row fits at 1250px and wraps at 1200px. Letting it wrap on its own made
-   the header 114px instead of 67px, which broke --header-h and pushed the
-   bottom-aligned hero name below the fold. Forcing the two-row layout keeps
-   the height deterministic. 1300px is the measured threshold plus headroom
-   for the wider fallback fonts. See the matching note in tokens.css.
+   Below 768px the header is forced into two rows (brand mark, then nav and
+   cue) so its height is fixed and --header-h stays true. Letting it wrap on
+   its own once made it 114px instead of 67px and pushed the bottom-aligned
+   hero name below the fold. Until 2026-12-12 this breakpoint was 1300px,
+   because the column above 768px was only 45.9% of the viewport; the fluid
+   page width keeps it wide enough for one row from 768px up. See the
+   matching note in tokens.css.
    --------------------------------------------------------------------------- */
 
-@media (max-width: 1300px) {
-  .site-header { flex-direction: column; align-items: flex-start; }
+@media (max-width: 47.99rem) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    /* Tight, so the brand row and the nav row read as one header. Must
+       match --header-row-gap, which --header-h is built from. */
+    gap: var(--header-row-gap);
+  }
 
   /* The nav/cue row spans the full column so the ↓ still lands on the
      column's right edge instead of trailing after "IG". One row, so

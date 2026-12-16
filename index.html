@@ -54,7 +54,7 @@
      silently go stale. Preconnecting warms the same two connections. -->
 
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/main.css?v=3">
+<link rel="stylesheet" href="assets/css/main.css?v=4">
 </head>
 
 <body>
@@ -64,11 +64,6 @@
 
   <header class="site-header">
     <p class="t-brandmark"><a href="#top" aria-label="Digital Designer and Marketer, home">Digital Designer and Marketer</a></p>
-    <!-- The nav and the ↓ are grouped so they sit together at the right, with
-         the arrow flush to the column's right edge, which is where the source
-         has it. The wrapper also keeps this to ONE row when the header stacks
-         on mobile — three rows would break --header-h and with it the hero's
-         first-screen height. -->
     <div class="header-right">
       <nav class="site-nav" aria-label="Primary">
         <a class="t-nav" href="#info">Info</a>
@@ -77,10 +72,6 @@
         <a class="t-nav" href="contact/" data-contact-trigger>Contact</a>
         <a class="t-nav" href="https://www.instagram.com/amyinsvg" rel="me noopener" target="_blank">IG</a>
       </nav>
-      <!-- The scroll trigger. Outside <nav> because it targets a section of
-           this page rather than being site navigation. aria-label because "↓"
-           is not an accessible name on its own. -->
-      <a class="header-cue t-nav" href="#project-1" aria-label="Skip to work">↓</a>
     </div>
   </header>
 
@@ -116,6 +107,9 @@
         <li><a class="t-nav" href="#project-3">Clearbound Safety</a></li>
         <li><a class="t-nav" href="#project-4">Types &amp; Tomes</a></li>
         <li><a class="t-nav" href="#project-5">Scott Campit</a></li>
+        <!-- 2026-12-15: the scroll arrow, moved here from the header so it sits
+             with the links it belongs to. aria-label because "↓" is not a name. -->
+        <li><a class="scroll-cue t-nav" href="#project-1" aria-label="Skip to work">↓</a></li>
       </ul>
     </nav>
     </div>

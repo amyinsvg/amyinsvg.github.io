@@ -611,29 +611,15 @@ a:hover { text-decoration-thickness: 2px; }
   gap: clamp(1rem, 3vw, 2rem);
 }
 
-/* The ↓ scroll trigger. Undecorated so it reads as a control rather than a
-   nav item, shifting to the accent color on hover and focus; the shared
-   :focus-visible ring applies on top.
-
-   The hit area grows INWARD: padding on the start side only, none on the end.
-   That keeps the glyph flush with the column's right edge while the box stays
-   inside the column, so the focus ring doesn't hang off the edge. (Padding on
-   both sides plus a negative end margin also keeps the glyph flush, but the
-   box then overhangs by the padding and takes the focus ring with it.)
-   ~13px glyph + 16px padding = ~29px wide against a line box already ~27px
-   tall, clearing the 24px minimum.
-
-   Vertical padding is deliberately avoided: it would grow the header and
-   invalidate --header-h, which the hero's first-screen height is calculated
-   from. */
-.header-cue {
+/* The ↓ at the end of the project links. Undecorated so it reads as a control
+   rather than another project. Padding on the start side only, so the glyph
+   stays flush with the column's right edge and the target is 24px wide. */
+.scroll-cue {
   display: inline-block;
   text-decoration: none;
   color: var(--c-ink);
-  padding-inline: 1rem 0;
+  padding-inline: 0.7rem 0;
 }
-.header-cue:hover,
-.header-cue:focus-visible { color: var(--c-link); }
 
 /* ---------------------------------------------------------------------------
    7. HOME — hero, project blocks, info, footer
@@ -641,15 +627,22 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* 2026-12-15: the hero and the row of project links together fill the first
    screen, so the links sit just above the fold at every size. This wrapper has
-   the height the hero used to have on its own; the hero takes what is left
+   a fixed height; the hero takes what is left
    after the links, however many lines they wrap to. The notes inside .hero
    about its height now describe this wrapper. */
 .first-screen {
-  min-height: calc(100vh - var(--header-h) - var(--block-gap-abs));   /* no-svh fallback */
-  min-height: calc(100svh - var(--header-h) - var(--block-gap-abs));
+  /* --peek is how much of the first project's cream block shows at the fold.
+     It is about the block's own padding, so the edge shows but none of its
+     text does. The 1.5 gaps are the space under the header (half) and the
+     yellow between the links and that block (one). */
+  --peek: calc(var(--block-gap-abs) * 0.5);
+  min-height: calc(100vh - var(--header-h) - var(--block-gap-abs) * 1.5 - var(--peek));   /* no-svh fallback */
+  min-height: calc(100svh - var(--header-h) - var(--block-gap-abs) * 1.5 - var(--peek));
   display: flex;
   flex-direction: column;
 }
+/* Full-width pages have a smaller --block-pad, so a smaller peek. */
+@media (max-width: 768px) { .first-screen { --peek: calc(2.9vw + 4px); } }
 .first-screen > .hero { flex: 1 0 auto; }
 .first-screen > .work-nav { margin-top: var(--block-gap); }
 /* A phone on its side: smaller name and gap, so the links still fit. */
@@ -704,7 +697,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* The hero name is plain text — not a link, no underline. The underline
    struck through the descenders, and the source site has none. The scroll
-   control it used to stand in for now lives in the header (.header-cue). */
+   control it used to stand in for is now .scroll-cue, after the links. */
 
 /* Project blocks. Each is its own cream block now, so the border-top
    separator the old single-field model needed is gone — the yellow gap does
@@ -781,6 +774,11 @@ a:hover { text-decoration-thickness: 2px; }
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem 1rem;   /* minimum; space-between spreads them */
+}
+/* Smallest phones, and phones on their side: closer together, so the ↓ never
+   drops to a line of its own. */
+@media (max-width: 340px), (max-height: 480px) {
+  .work-nav ul { column-gap: 0.5rem; }
 }
 .work-nav a:hover,
 .work-nav a:focus-visible { color: var(--c-link); }

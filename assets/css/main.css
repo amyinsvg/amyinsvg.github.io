@@ -1050,6 +1050,12 @@ a:hover { text-decoration-thickness: 2px; }
   -webkit-appearance: none;
 }
 .form textarea { resize: vertical; min-height: 8rem; }
+/* Testimonial form: hints under labels, and radio choices. */
+.form-hint { margin: 0 0 0.5rem; color: var(--c-ink-mute); }
+.form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.form legend { padding: 0; margin-bottom: 0.4rem; }
+.form .choice { display: flex; align-items: center; gap: 0.7rem; margin: 0; min-height: 44px; cursor: pointer; }
+.form .choice input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--c-link); }
 .form input:focus-visible,
 .form textarea:focus-visible { outline: 2px solid var(--c-link); outline-offset: 2px; border-color: var(--c-link); }
 

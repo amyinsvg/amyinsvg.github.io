@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 2026-12-15: testimonial form. Not linked from the site and not indexed;
+     Amy sends the link to clients. -->
+<title>Share a testimonial — Amy Wong</title>
+<meta name="description" content="A short form for clients of Amy Wong.">
+<link rel="canonical" href="https://amyinsvg.com/testimonial/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amy Wong">
+<meta property="og:title" content="Share a testimonial — Amy Wong">
+<meta property="og:description" content="A short form for clients of Amy Wong.">
+<meta property="og:url" content="https://amyinsvg.com/testimonial/">
+<meta property="og:image" content="https://amyinsvg.com/assets/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+<!-- General Sans stays on the Fontshare CDN; its license does not allow self-hosting
+     in a public repo. Full reasoning in /index.html. -->
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@700&display=swap">
+
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/main.css?v=5">
+</head>
+
+<body>
+<a class="skip t-nav" href="#main">Skip to content</a>
+
+<div class="page">
+
+  <header class="site-header">
+    <p class="t-brandmark"><a href="../" aria-label="Digital Designer and Marketer, home">Digital Designer and Marketer</a></p>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="t-nav" href="../#info">Info</a>
+      <a class="t-nav" href="../contact/">Contact</a>
+      <a class="t-nav" href="https://www.instagram.com/amyinsvg" rel="me noopener" target="_blank">IG</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="block contact-page" aria-labelledby="testimonial-title">
+      <div class="contact-intro">
+        <h1 class="t-h2" id="testimonial-title">Share a testimonial</h1>
+        <p class="t-body-lg">Thank you for doing this. Two or three sentences is plenty.</p>
+      </div>
+
+      <!-- Same service and key as the contact form, which is public by design and
+           restricted to amyinsvg.com. contact.js sends it without leaving the page;
+           without JS it posts normally and lands on testimonial/thanks/. -->
+      <form class="form" id="testimonial-form" action="https://api.web3forms.com/submit" method="POST"
+            data-sent="Thank you. I really appreciate it.">
+        <input type="hidden" name="access_key" value="4dc4b306-f30b-43bf-acf0-1f364a38059d">
+        <input type="hidden" name="subject" value="New testimonial from amyinsvg.com">
+        <input type="hidden" name="redirect" value="https://amyinsvg.com/testimonial/thanks/" data-redirect>
+        <input type="checkbox" name="botcheck" class="honeypot" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div>
+          <label class="t-label" for="testimonial">How was it working with me?</label>
+          <p class="form-hint t-body" id="testimonial-hint">What did you need, what was it like, and what's better now?</p>
+          <textarea name="testimonial" id="testimonial" rows="6" aria-describedby="testimonial-hint" required></textarea>
+        </div>
+
+        <fieldset>
+          <legend class="t-label">How should I credit you?</legend>
+          <label class="choice t-body-lg"><input type="radio" name="credit" value="Full name"> Full name</label>
+          <label class="choice t-body-lg"><input type="radio" name="credit" value="Role and company only"> Role and company only</label>
+          <label class="choice t-body-lg"><input type="radio" name="credit" value="Anonymous"> Anonymous</label>
+        </fieldset>
+
+        <div>
+          <label class="t-label" for="credit-name">Name or title to show (optional)</label>
+          <input type="text" name="name_or_title_to_show" id="credit-name" autocomplete="off">
+        </div>
+
+        <fieldset aria-describedby="share-hint">
+          <legend class="t-label">Can I share this on my portfolio?</legend>
+          <p class="form-hint t-body" id="share-hint">If you skip this, I'll ask you before sharing anything.</p>
+          <label class="choice t-body-lg"><input type="radio" name="ok_to_share" value="Yes"> Yes</label>
+          <label class="choice t-body-lg"><input type="radio" name="ok_to_share" value="Ask me first"> Ask me first</label>
+        </fieldset>
+
+        <button class="btn" type="submit" data-submit>Send</button>
+      </form>
+
+      <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer block">
+    <p><a class="t-cta" href="../">↑ Home</a></p>
+    <p class="t-tag">©2026 Chunky Melon Design</p>
+  </footer>
+
+</div>
+
+<script src="../assets/js/contact.js?v=2" defer></script>
+</body>
+</html>

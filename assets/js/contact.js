@@ -139,8 +139,8 @@
             /* ---- STATE 2: SENT ---- */
             form.hidden = true;
             statusEl.innerHTML =
-              '<p class="t-body-lg">Thank you — your message is on its way. ' +
-              "I'll reply to the address you gave.</p>";
+              '<p class="t-body-lg">' + esc(form.dataset.sent ||
+              "Thank you — your message is on its way. I'll reply to the address you gave.") + "</p>";
             var heading = statusEl.parentNode.querySelector("h2, h1");
             if (heading) heading.textContent = "Sent";
             return;
@@ -245,7 +245,8 @@
     /* On /contact/ itself: enhance the page's own form, and leave the
        triggers alone — opening an overlay of the form you are already looking
        at is just noise. */
-    var pageForm = document.getElementById("contact-form");
+    var pageForm = document.getElementById("contact-form") ||
+      document.getElementById("testimonial-form");
     if (pageForm) {
       wireForm(pageForm, document.getElementById("form-status"));
       return;

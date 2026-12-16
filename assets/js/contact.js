@@ -138,6 +138,8 @@
           if (result.ok && result.data && result.data.success) {
             /* ---- STATE 2: SENT ---- */
             form.hidden = true;
+            /* Intro lines that only make sense before sending. */
+            statusEl.parentNode.querySelectorAll("[data-before-send]").forEach(function (el) { el.hidden = true; });
             statusEl.innerHTML =
               '<p class="t-body-lg">' + esc(form.dataset.sent ||
               "Thank you — your message is on its way. I'll reply to the address you gave.") + "</p>";

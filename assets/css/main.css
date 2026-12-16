@@ -920,6 +920,7 @@ a:hover { text-decoration-thickness: 2px; }
    sets two squares side by side. */
 .shot[data-ratio="1-1"]  { aspect-ratio: 1 / 1; }
 .shot[data-ratio="20-9"] { aspect-ratio: 20 / 9; }
+.shot[data-ratio="banner"] { aspect-ratio: 189 / 32; }
 .shot[data-ratio="4-5"]  { aspect-ratio: 4 / 5; }
 .shot[data-ratio="3-4"]  { aspect-ratio: 3 / 4; }
 /* Four 4:5 Instagram posts as a 2x2 grid (Types & Tomes "brand in use"). */

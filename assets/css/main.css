@@ -639,6 +639,25 @@ a:hover { text-decoration-thickness: 2px; }
    7. HOME — hero, project blocks, info, footer
    --------------------------------------------------------------------------- */
 
+/* 2026-12-15: the hero and the row of project links together fill the first
+   screen, so the links sit just above the fold at every size. This wrapper has
+   the height the hero used to have on its own; the hero takes what is left
+   after the links, however many lines they wrap to. The notes inside .hero
+   about its height now describe this wrapper. */
+.first-screen {
+  min-height: calc(100vh - var(--header-h) - var(--block-gap-abs));   /* no-svh fallback */
+  min-height: calc(100svh - var(--header-h) - var(--block-gap-abs));
+  display: flex;
+  flex-direction: column;
+}
+.first-screen > .hero { flex: 1 0 auto; }
+.first-screen > .work-nav { margin-top: var(--block-gap); }
+/* A phone on its side: smaller name and gap, so the links still fit. */
+@media (max-height: 480px) {
+  .first-screen .t-hero { font-size: clamp(2rem, 15svh, 4rem); }
+  .first-screen > .work-nav { margin-top: 0.75rem; }
+}
+
 .hero {
   /* 100% height with content bottom-aligned — Cargo "100% Height: on,
      bottom-aligned", plus its page-scoped custom CSS:
@@ -677,8 +696,6 @@ a:hover { text-decoration-thickness: 2px; }
      Consequence: the hero no longer ends at the fold, so a yellow band sits
      at the bottom of the first screen, equal to
      --block-gap-abs minus --header-gap. Expected, not a bug. */
-  min-height: calc(100vh - var(--header-h) - var(--block-gap-abs));   /* no-svh fallback */
-  min-height: calc(100svh - var(--header-h) - var(--block-gap-abs));
   display: flex;
   flex-direction: column;
   justify-content: flex-end;    /* bottom, NOT center */
@@ -763,7 +780,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.5rem clamp(1rem, 3vw, 2rem);
+  gap: 0.5rem 1rem;   /* minimum; space-between spreads them */
 }
 .work-nav a:hover,
 .work-nav a:focus-visible { color: var(--c-link); }

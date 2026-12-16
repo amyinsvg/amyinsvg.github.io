@@ -54,7 +54,7 @@
      silently go stale. Preconnecting warms the same two connections. -->
 
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/main.css?v=2">
+<link rel="stylesheet" href="assets/css/main.css?v=3">
 </head>
 
 <body>
@@ -86,6 +86,10 @@
 
   <main id="main">
 
+    <!-- 2026-12-15: hero and project links share the first screen, so the links
+         always show above the fold for anyone who doesn't realise the page
+         scrolls. See .first-screen in main.css. -->
+    <div class="first-screen">
     <!-- ================= HERO ================= -->
     <section class="block hero" id="top" aria-label="Introduction">
       <!-- Plain text, deliberately NOT a link, and with no underline: the
@@ -114,6 +118,7 @@
         <li><a class="t-nav" href="#project-5">Scott Campit</a></li>
       </ul>
     </nav>
+    </div>
 
     <!-- ================= PROJECTS =================
          Order and structure now match the Cargo source, superseding §6's

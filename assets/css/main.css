@@ -590,6 +590,11 @@ a:hover { text-decoration-thickness: 2px; }
   background: transparent;
 }
 
+/* The title links home from every page. */
+.t-brandmark a { color: inherit; text-decoration: none; }
+.t-brandmark a:hover,
+.t-brandmark a:focus-visible { color: var(--c-link); }
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -938,6 +943,26 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .project .shot,
 .case-figures .shot { margin-bottom: 0; }
+
+/* Pause / play on looping recordings, added by assets/js/motion.js. Always
+   visible: anyone bothered by movement needs to find it without hovering. */
+.shot { position: relative; }
+.shot-toggle {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--c-ink);
+  border-radius: 0;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  cursor: pointer;
+}
+.shot-toggle:hover { background: var(--c-ink); color: var(--c-surface); }
 
 .ph span {
   font-size: var(--t-label);

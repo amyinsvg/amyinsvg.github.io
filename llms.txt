@@ -1,8 +1,8 @@
-# Amy Wong, Digital Designer and Marketer
+# Amy Wong, Product and UX Designer
 
-> Amy Wong is a web designer, freelance product designer and marketer based in Austin, Texas. She designs products and websites for small businesses and independent creators, then helps the right people find them. She works with clients everywhere.
+> Amy Wong is a product and UX designer based in Austin, Texas. She designs products and websites, and builds working prototypes to test the decisions. She works with clients everywhere.
 
-Open for freelance projects, booking now and into 2027.
+Open to product and UX roles and freelance projects.
 
 ## Services
 
@@ -13,11 +13,11 @@ Open for freelance projects, booking now and into 2027.
 
 ## Work
 
-- [Wei](https://amyinsvg.com/work/wei/): a recipe app that starts from what is in your kitchen and shows what you can cook now. Product design, a working app for phone and desktop, and the brand.
-- [Melodori](https://amyinsvg.com/work/melodori/): an AI consultancy for teams. Brand, website and marketing, with a written design system.
-- [Clearbound Safety](https://amyinsvg.com/work/clearbound/): an AI camera safety pilot for warehouses and food plants. Site structure, copy and trust design.
+- [Wei](https://amyinsvg.com/work/wei/): a recipe app that starts from what is in your kitchen and shows what you can cook now. Product and UX design, a working prototype for phone and desktop, and the brand.
+- [Clearbound Safety](https://amyinsvg.com/work/clearbound/): an AI camera safety pilot for warehouses and food plants. Site structure, copy, trust design and the front-end build.
+- [Scott Campit](https://amyinsvg.com/work/scott-campit/): a personal site for a computational biologist. Design, copy and front-end build.
 - [Types & Tomes](https://amyinsvg.com/work/types-and-tomes/): a small-batch craft brand. Brand identity, website and shop.
-- [Scott Campit](https://amyinsvg.com/work/scott-campit/): a personal site for a computational biologist. Design, copy and build.
+- [Melodori](https://amyinsvg.com/work/melodori/): an AI consultancy for teams. Brand, website and marketing, with a written design system.
 
 ## Contact
 

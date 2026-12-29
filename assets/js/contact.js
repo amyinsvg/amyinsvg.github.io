@@ -142,7 +142,7 @@
             statusEl.parentNode.querySelectorAll("[data-before-send]").forEach(function (el) { el.hidden = true; });
             statusEl.innerHTML =
               '<p class="t-body-lg">' + esc(form.dataset.sent ||
-              "Thank you — your message is on its way. I'll reply to the address you gave.") + "</p>";
+              "Thank you. Your message is on its way. I'll reply to the address you gave.") + "</p>";
             var heading = statusEl.parentNode.querySelector("h2, h1");
             if (heading) heading.textContent = "Sent";
             return;
